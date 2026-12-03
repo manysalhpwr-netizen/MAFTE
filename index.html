@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111114">
+    <title>MAFTE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <section class="login-screen" id="loginScreen">
+        <div class="login-box">
+            <div class="logo">M</div>
+            <h1>MAFTE</h1>
+            <p>فضای خصوصی شما</p>
+
+            <input id="username" type="text"
+                   placeholder="نام کاربری" autocomplete="username">
+
+            <input id="password" type="password"
+                   placeholder="رمز عبور" autocomplete="current-password">
+
+            <button id="loginButton">ورود</button>
+            <p id="loginError"></p>
+        </div>
+    </section>
+
+    <!-- MAIN APP -->
+    <div class="app" id="chatApp" hidden>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <h1>MAFTE</h1>
+                <span>PRIVATE SPACE</span>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar">M</div>
+                <div class="profile-info">
+                    <strong id="myDisplayName">کاربر</strong>
+                    <span>حساب شخصی</span>
+                </div>
+                <button id="editProfileButton" aria-label="ویرایش پروفایل">✎</button>
+                <button id="logoutButton">خروج</button>
+            </div>
+
+            <div class="section-title">گفت‌وگوها</div>
+
+            <nav class="chat-list" id="chatList">
+
+                <button class="chat-item" data-chat="1">
+                    <span class="chat-avatar">01</span>
+                    <span class="chat-name">User 1</span>
+                </button>
+
+                <button class="chat-item" data-chat="2">
+                    <span class="chat-avatar">02</span>
+                    <span class="chat-name">User 2</span>
+                    <span class="special-star">★</span>
+                </button>
+
+                <button class="chat-item" data-chat="3">
+                    <span class="chat-avatar">03</span>
+                    <span class="chat-name">User 3</span>
+                </button>
+
+                <button class="chat-item" data-chat="4">
+                    <span class="chat-avatar">04</span>
+                    <span class="chat-name">User 4</span>
+                </button>
+
+                <button class="chat-item group-item" data-chat="group">
+                    <span class="chat-avatar">✦</span>
+                    <span class="chat-name">Group</span>
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <!-- CHAT AREA -->
+        <main class="chat-area">
+
+            <header class="chat-header">
+                <button id="mobileBackButton" aria-label="بازگشت">‹</button>
+
+                <div class="header-avatar" id="profileAvatar">M</div>
+
+                <div class="header-info">
+                    <strong id="chatTitle">MAFTE</strong>
+                    <span>Private conversation</span>
+                </div>
+
+                <span class="header-brand">MAFTE</span>
+            </header>
+
+            <div class="messages" id="messages">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">✦</div>
+                    <h2>به MAFTE خوش آمدی</h2>
+                    <p>برای شروع، یک گفت‌وگو انتخاب کن.</p>
+                </div>
+            </div>
+
+            <footer class="input-area" id="inputArea">
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="پیامت رو بنویس..."
+                    maxlength="4000"
+                    disabled
+                >
+                <button id="sendButton" disabled>ارسال</button>
+            </footer>
+
+        </main>
+
+    </div>
+
+> ..:
+<!-- PROFILE MODAL -->
+    <div class="modal" id="profileModal" hidden>
+        <div class="modal-box">
+            <h2>ویرایش پروفایل</h2>
+            <input
+                id="displayNameInput"
+                type="text"
+                maxleMngth="30"
+                placeholder="نام نمایشی جدید"
+            >
+            <div class="modal-actions">
+                <button id="saveProfileButton">ذخیره</button>
+                <button id="cancelProfileButton">انصراف</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
